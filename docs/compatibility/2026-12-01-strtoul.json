@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-01",
+  "game": "真三国无双战记",
+  "packageMd5": "6e79d3cb6a64a674875d6693c7206962",
+  "reference": {
+    "path": "/Users/zixing/Downloads/assets/player.worker-DQqq5h9A.js",
+    "sha256": "93921d34b667a75dc4b974dc9241d8082c713e3b6f59f121657e883878537c32"
+  },
+  "method": "Same current runtime and deterministic input sequence; before replaces only slot 19 with its previous two-argument implementation. After uses the production handler.",
+  "results": {
+    "before": {
+      "error": null,
+      "strtoulCallCount": 1,
+      "firstCalls": [
+        {
+          "clock": 44560,
+          "text": "5(\"100\")ó\n\u000bd",
+          "args": [
+            2621141,
+            10801904,
+            16
+          ],
+          "value": 0,
+          "end": 2621142
+        }
+      ],
+      "soundRequests": [
+        {
+          "clock": 5680,
+          "type": 0,
+          "bytes": 3783,
+          "loop": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "boot",
+          "clock": 5600,
+          "frames": 65,
+          "sha256": "b14094b08a1813a87202f7d9c8281d70041b00ee4bc3c9a1bcaf7db5e3c6e5e9"
+        },
+        {
+          "name": "key0",
+          "clock": 10640,
+          "frames": 128,
+          "sha256": "7ab849cef51b7af1e7615ae60239e3947635d8330371e74f9e356830853029fb"
+        },
+        {
+          "name": "key1",
+          "clock": 15680,
+          "frames": 191,
+          "sha256": "a861893e3773fc0145e587244aa8b362e3af8cc76d688c5e039a3a4b113d3733"
+        },
+        {
+          "name": "key2",
+          "clock": 20720,
+          "frames": 254,
+          "sha256": "2e40f9943433a475d291dd73354a15cee2fdddb17561e349bacc045cd77c6721"
+        },
+        {
+          "name": "key3",
+          "clock": 25760,
+          "frames": 317,
+          "sha256": "fab7772eb8715d24ef402944fc43b0d866fcf276b4a74cec717ab5f67b53ee66"
+        },
+        {
+          "name": "key4",
+          "clock": 30800,
+          "frames": 380,
+          "sha256": "775e01975a0620002cb44bbf4591f0b71c3d14c6cbb05abb59c92d290147a67f"
+        },
+        {
+          "name": "key5",
+          "clock": 35840,
+          "frames": 443,
+          "sha256": "6374ab56d3a189ee0893777f13f3f4305a98667ecd3794963f090a45db42ba0f"
+        },
+        {
+          "name": "key6",
+          "clock": 40880,
+          "frames": 506,
+          "sha256": "374bd8dc8030d8a762e7228eaa33e0fe6ae71d0cfdecfecb9186c6d306905945"
+        },
+        {
+          "name": "key7",
+          "clock": 45920,
+          "frames": 569,
+          "sha256": "680077ebc3bb9ba7bb4045ed9a99fa06e55cf1c842af401d3f3674f97c2b7b62"
+        },
+        {
+          "name": "idle",
+          "clock": 109920,
+          "frames": 1369,
+          "sha256": "680077ebc3bb9ba7bb4045ed9a99fa06e55cf1c842af401d3f3674f97c2b7b62"
+        },
+        {
+          "name": "UP",
+          "clock": 111120,
+          "frames": 1384,
+          "sha256": "680077ebc3bb9ba7bb4045ed9a99fa06e55cf1c842af401d3f3674f97c2b7b62"
+        },
+        {
+          "name": "RIGHT",
+          "clock": 112320,
+          "frames": 1399,
+          "sha256": "680077ebc3bb9ba7bb4045ed9a99fa06e55cf1c842af401d3f3674f97c2b7b62"
+        },
+        {
+          "name": "DOWN",
+          "clock": 113520,
+          "frames": 1414,
+          "sha256": "680077ebc3bb9ba7bb4045ed9a99fa06e55cf1c842af401d3f3674f97c2b7b62"
+        },
+        {
+          "name": "LEFT",
+          "clock": 114720,
+          "frames": 1429,
+          "sha256": "680077ebc3bb9ba7bb4045ed9a99fa06e55cf1c842af401d3f3674f97c2b7b62"
+        },
+        {
+          "name": "FIRE",
+          "clock": 115920,
+          "frames": 1444,
+          "sha256": "680077ebc3bb9ba7bb4045ed9a99fa06e55cf1c842af401d3f3674f97c2b7b62"
+        }
+      ]
+    },
+    "after": {
+      "error": null,
+      "strtoulCallCount": 867,
+      "firstCalls": [
+        {
+          "clock": 44560,
+          "text": "5(\"100\")ó\n\u000bd",
+          "args": [
+            2621141,
+            10801904,
+            16
+          ],
+          "value": 5,
+          "end": 2621142
+        },
+        {
+          "clock": 44640,
+          "text": "6(\"å¬å­çè¥å¯¨\")QDüwñ\u001fä\t",
+          "args": [
+            2621357,
+            10801904,
+            16
+          ],
+          "value": 6,
+          "end": 2621358
+        },
+        {
+          "clock": 44640,
+          "text": "8(\"100\")\u0014¬ç\f",
+          "args": [
+            2621389,
+            10801904,
+            16
+          ],
+          "value": 8,
+          "end": 2621390
+        },
+        {
+          "clock": 44640,
+          "text": "33(\"2.mid\")\f",
+          "args": [
+            2621421,
+            10801904,
+            16
+          ],
+          "value": 51,
+          "end": 2621423
+        }
+      ],
+      "soundRequests": [
+        {
+          "clock": 5680,
+          "type": 0,
+          "bytes": 3783,
+          "loop": 1
+        },
+        {
+          "clock": 45680,
+          "type": 0,
+          "bytes": 6755,
+          "loop": 1
+        },
+        {
+          "clock": 45760,
+          "type": 0,
+          "bytes": 6755,
+          "loop": 1
+        }
+      ],
+      "checkpoints": [
+        {
+          "name": "boot",
+          "clock": 5600,
+          "frames": 65,
+          "sha256": "b14094b08a1813a87202f7d9c8281d70041b00ee4bc3c9a1bcaf7db5e3c6e5e9"
+        },
+        {
+          "name": "key0",
+          "clock": 10640,
+          "frames": 128,
+          "sha256": "7ab849cef51b7af1e7615ae60239e3947635d8330371e74f9e356830853029fb"
+        },
+        {
+          "name": "key1",
+          "clock": 15680,
+          "frames": 191,
+          "sha256": "a861893e3773fc0145e587244aa8b362e3af8cc76d688c5e039a3a4b113d3733"
+        },
+        {
+          "name": "key2",
+          "clock": 20720,
+          "frames": 254,
+          "sha256": "2e40f9943433a475d291dd73354a15cee2fdddb17561e349bacc045cd77c6721"
+        },
+        {
+          "name": "key3",
+          "clock": 25760,
+          "frames": 317,
+          "sha256": "fab7772eb8715d24ef402944fc43b0d866fcf276b4a74cec717ab5f67b53ee66"
+        },
+        {
+          "name": "key4",
+          "clock": 30800,
+          "frames": 380,
+          "sha256": "775e01975a0620002cb44bbf4591f0b71c3d14c6cbb05abb59c92d290147a67f"
+        },
+        {
+          "name": "key5",
+          "clock": 35840,
+          "frames": 443,
+          "sha256": "6374ab56d3a189ee0893777f13f3f4305a98667ecd3794963f090a45db42ba0f"
+        },
+        {
+          "name": "key6",
+          "clock": 40880,
+          "frames": 506,
+          "sha256": "374bd8dc8030d8a762e7228eaa33e0fe6ae71d0cfdecfecb9186c6d306905945"
+        },
+        {
+          "name": "key7",
+          "clock": 45920,
+          "frames": 569,
+          "sha256": "0f9362faf5537c5f941150f29ded201bd9914528beb6d2b873f405fca36e5ffa"
+        },
+        {
+          "name": "idle",
+          "clock": 109920,
+          "frames": 1369,
+          "sha256": "37f97255834f70cd6e8624bdf02bc2dcb2f90d099cb1d2ad992647b9af8749ac"
+        },
+        {
+          "name": "UP",
+          "clock": 111120,
+          "frames": 1384,
+          "sha256": "6f2d7efb430fb36678fbdbedcfb6f5f70a1f61d6ada93b323eec87ca2f3514f5"
+        },
+        {
+          "name": "RIGHT",
+          "clock": 112320,
+          "frames": 1399,
+          "sha256": "4f99a54056ddf44619f008dd892983c6390b4b2f36d95ef4f3fadce545197e3a"
+        },
+        {
+          "name": "DOWN",
+          "clock": 113520,
+          "frames": 1414,
+          "sha256": "a2470dad22e17f9bb8423de2f40adf4b0146c9195ab679c6a93d77a52bc63b88"
+        },
+        {
+          "name": "LEFT",
+          "clock": 114720,
+          "frames": 1429,
+          "sha256": "21e8fcfc0ecc69bbbe6d5f55abbdac306bb560ed2c577fd401d5c3d491c8f776"
+        },
+        {
+          "name": "FIRE",
+          "clock": 115920,
+          "frames": 1444,
+          "sha256": "30521f70af3986128b83af9da1c5651b6b579303667da809ee7b9a336b4fdf69"
+        }
+      ]
+    }
+  }
+}

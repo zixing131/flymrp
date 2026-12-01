@@ -27,7 +27,20 @@ describe("collection string and platform ABI",()=>{
     expect(guestStrtoul("4294967296",10)).toBe(0xffffffff);
     expect(guestStrtoul("z!",36)).toBe(35);
     expect(guestStrtoul("123",1)).toBe(0);
-    const {str,call}=setup();expect(call(19,str("0xff"),16,0)).toBe(255);
+    const {str,call}=setup();expect(call(19,str("0xff"),0,16)).toBe(255);
+  });
+  it.each([
+    ["12stage",10,12,2], ["  -0x10x",0,0xfffffff0,7],
+    ["0778",0,63,3], ["0xff!",16,255,4], ["z!",36,35,1],
+    ["0x",0,0,1], ["0xg",16,0,1], ["  +oops",10,0,0],
+    ["",10,0,0], ["   ",10,0,0], ["123",1,0,0],
+    ["4294967295!",10,0xffffffff,10], ["-4294967296!",10,0xffffffff,11],
+    ["9".repeat(300)+"!",10,0xffffffff,300], ["\u00a012",10,0,0],
+  ])("strtoul(%j, endptr, %i) returns the value and guest byte position",(text,base,value,consumed)=>{
+    const {ext,str,call}=setup(), input=str(text), endptr=ext.alloc(4);
+    ext.mem.write32(endptr,0xdeadbeef);
+    expect(call(19,input,endptr,base)>>>0).toBe(value);
+    expect(ext.mem.read32(endptr)).toBe(input+consumed);
   });
   it("initializes a virtual network, reports unavailable transport, and rejects unknown platform extensions",()=>{
     const {ext,bridge,str,call}=setup();expect(call(81,0,str("CMNET"),0)).toBe(0);

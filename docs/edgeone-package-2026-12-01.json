@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-01",
+  "zipPath": "artifacts/edgeone/flymrp-edgeone.zip",
+  "zipBytes": 513244,
+  "sha256": "0dd6216321e7d241aa847a38face83f3ee554976c217130f6e81a56479dd9a51",
+  "files": 42,
+  "crcVerified": true,
+  "deployBytesMatched": true,
+  "shellBytesMatched": true,
+  "tests": {
+    "passed": 932,
+    "skipped": 2
+  },
+  "typecheck": "passed",
+  "deployed": false,
+  "pushed": false,
+  "buildVersion": {
+    "version": "bmx4cfri5",
+    "builtAt": "2026-12-01T06:56:22.849Z"
+  },
+  "bundledNetworkConfigGetHeadVerified": true
+}

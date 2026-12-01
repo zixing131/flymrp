@@ -2,6 +2,12 @@
 
 目标项目 `flymrp`（`makers-gciglthrse9a`），域名 `flymrp-bgoitpfz.edgeone.cool`，命名空间 `my-store`。工作目录 `/Users/zixing/Documents/zixing/github/flymrp`。
 
+## 2026-12-01 更新包
+
+当前部署包为 `artifacts/edgeone/flymrp-edgeone.zip`，**513244 字节、42 个文件**。包含当前主线的显示、音频、系统组件更新，以及 `mr_table[19]` 的三参数 `strtoul` 修复。打包记录见 [edgeone-package-2026-12-01.json](edgeone-package-2026-12-01.json)。
+
+932 项测试通过、2 项跳过，类型检查通过。ZIP CRC、部署目录及前端构建字节一致性、包内网络配置 GET/HEAD 均已校验；使用现有上传记录验证运行资源，本轮未上传、部署或推送远程。下方 2026-10-29 数据保留为历史记录。
+
 ## 直接上传的文件
 
 使用 `artifacts/edgeone/flymrp-edgeone.zip`，不要压缩完整 `dist` 上传。2026-10-29 更新包为 **280594 字节**，包含 35 个文件，根目录直接包含 `index.html` 和 `edge-functions/`。其内容仅包括网页、前端脚本、PWA 图标、许可证、必要配置和已打包的函数。最新本地打包记录见 [edgeone-package-2026-10-29.json](edgeone-package-2026-10-29.json)。

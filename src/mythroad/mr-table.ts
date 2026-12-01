@@ -28,19 +28,34 @@ export const MR_USERINFO_SIZE = 64;
 
 /** C strtoul on the guest's 32-bit unsigned long, including base autodetection. */
 export function guestStrtoul(value: string, radix: number): number {
-  let text = value.replace(/^\s+/, ""), negative = false;
-  if (text[0] === "-" || text[0] === "+") { negative = text[0] === "-"; text = text.slice(1); }
-  if (radix !== 0 && (radix < 2 || radix > 36)) return 0;
-  if ((radix === 0 || radix === 16) && /^0x[0-9a-f]/i.test(text)) { radix = 16; text = text.slice(2); }
-  if (!radix) radix = text[0] === "0" ? 8 : 10;
-  let n = 0;
-  for (const ch of text.toLowerCase()) {
-    const c = ch.charCodeAt(0), digit = c >= 48 && c <= 57 ? c - 48 : c >= 97 && c <= 122 ? c - 87 : 99;
-    if (digit >= radix) break;
-    n = n * radix + digit;
-    if (n > 0xffffffff) return 0xffffffff;
+  return parseGuestStrtoul(i => value.charCodeAt(i), radix).value;
+}
+
+function parseGuestStrtoul(read: (offset: number) => number, radix: number): { value: number; consumed: number } {
+  const digit = (c: number) => c >= 48 && c <= 57 ? c - 48
+    : c >= 65 && c <= 90 ? c - 55 : c >= 97 && c <= 122 ? c - 87 : 99;
+  if (radix !== 0 && (radix < 2 || radix > 36)) return { value: 0, consumed: 0 };
+  let offset = 0, c = read(offset);
+  // DSM uses the C locale: only ASCII whitespace precedes a number.
+  while (c === 32 || (c >= 9 && c <= 13)) c = read(++offset);
+  const negative = c === 45;
+  if (negative || c === 43) offset++;
+  if ((radix === 0 || radix === 16) && read(offset) === 48 &&
+      (read(offset + 1) | 32) === 120 && digit(read(offset + 2)) < 16) {
+    radix = 16;
+    offset += 2;
   }
-  return negative ? (-n >>> 0) : n >>> 0;
+  if (!radix) radix = read(offset) === 48 ? 8 : 10;
+  const start = offset;
+  let value = 0;
+  for (let d = digit(read(offset)); d < radix; d = digit(read(++offset))) {
+    // Continue consuming digits after overflow so endptr still points to the suffix.
+    value = Math.min(0x100000000, value * radix + d);
+  }
+  return {
+    value: value > 0xffffffff ? 0xffffffff : (negative ? -value : value) >>> 0,
+    consumed: offset === start ? 0 : offset,
+  };
 }
 export const MR_USERINFO_IMEI_OFF = 0;
 export const MR_USERINFO_IMSI_OFF = 16;
@@ -380,7 +395,12 @@ export class MrTableBridge {
       return 0;
     });
     this.ext.registerHandler(18, (_cpu, mem, args) => atoi2(mem, args[0]!));
-    this.ext.registerHandler(19, (_cpu, mem, [ptr, radix]) => guestStrtoul(readGuestCString(mem, ptr), radix));
+    // unsigned long strtoul(const char *nptr, char **endptr, int base).
+    this.ext.registerHandler(19, (_cpu, mem, [ptr, endptr, radix]) => {
+      const result = parseGuestStrtoul(i => ptr ? mem.read8((ptr + i) >>> 0) : 0, radix | 0);
+      if (endptr) mem.write32(endptr, (ptr + result.consumed) >>> 0);
+      return result.value;
+    });
     this.ext.registerHandler(20, () => {
       this.randSeed = lcgNext(this.randSeed ?? (this.hooks.getProfile?.() ?? defaultProfile()).randSeed);
       return (this.randSeed >>> 16) & 0x7fff;
